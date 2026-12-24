@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101825"><title>Knight Lab — шахматный ИИ-тренер</title>
+<meta name="description" content="Разбирай завершённые шахматные партии с нейросетевым движком Stockfish.">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+<link rel="icon" type="image/svg+xml" href="knight-mark.svg?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<meta name="application-name" content="Knight Lab">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header class="topbar"><div class="brand"><img class="brand-icon" src="knight-mark.svg?v=2" alt="Knight Lab"><div>KNIGHT<span>LAB</span><small>ШАХМАТНЫЙ ТРЕНЕР</small></div></div><nav aria-label="Навигация"><button class="tab active" data-view="review">Разбор партий</button><button class="tab" data-view="stats">Статистика</button><button class="tab" data-view="training">Тренировки</button></nav><button class="outline account" id="openConnect"><span class="account-dot" id="accountDot"></span><span id="accountLabel">Подключить аккаунт</span></button></header>
+<main>
+<section class="intro"><div><h1>Твой шахматный <span>тренер.</span></h1><p>Разбирай ошибки, находи лучшие ходы и улучшай свою игру.</p></div><div class="sync-card"><div class="sync-icon">↻</div><div class="sync-main"><strong id="syncTitle">Подключи Chess.com</strong><p id="syncSubtitle">Нужен только твой никнейм</p></div><button class="primary" id="syncButton">Подключить</button></div></section>
+<section id="review" class="view">
+<div class="overview-row">
+<div class="metric"><div class="metric-label">ПАРТИЙ В АРХИВЕ</div><strong id="metricGames">—</strong><small id="metricGamesSub">Подключи профиль</small></div>
+<div class="metric"><div class="metric-label">ПОБЕДЫ</div><strong id="metricWins">—</strong><small>Среди загруженных партий</small></div>
+<div class="metric"><div class="metric-label">ХОРОШИЕ ХОДЫ</div><strong id="metricAccuracy">—</strong><small id="metricAccuracySub">Оценка выбранной партии</small></div>
+<div class="metric engine"><div class="metric-label"><span class="status-light"></span> ДВИЖОК</div><strong>Stockfish <span class="accent">17.1</span></strong><small>Нейросеть NNUE · локально</small></div>
+</div>
+<div class="section-head"><div><h2>Разбор партии</h2><p id="reviewSubtitle">Учебный пример — подключи аккаунт, чтобы разобрать свои игры.</p></div><button class="outline" id="openImport">＋ Импорт PGN</button></div>
+<div class="workspace">
+<aside class="panel history-panel"><div class="panel-title"><h3>Последние партии</h3><span class="pill" id="historyCount">1</span></div><div class="filters"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="loss">Поражения</button><button class="filter" data-filter="win">Победы</button></div><div class="game-list" id="gameList"></div><div class="history-footer"><span id="historyNote">Здесь появятся твои партии.</span></div></aside>
+<section class="panel board-panel"><div class="panel-title board-heading"><div><h3 id="matchTitle">Учебная партия</h3><p id="matchSubtitle">Пример разбора</p></div><button class="icon-btn" id="flipBoard" title="Перевернуть доску" aria-label="Перевернуть доску">⟳</button></div>
+<div class="player-row" id="topPlayer"></div><div class="board-area"><div class="evaluation" id="evalBar"><div id="evalFill"></div><span id="evalText">—</span></div><div id="board" class="board" role="img" aria-label="Шахматная позиция"></div></div><div class="player-row" id="bottomPlayer"></div>
+<div class="board-nav"><button class="icon-btn" id="first" title="В начало">⏮</button><button class="icon-btn" id="prev" title="Предыдущий ход">‹</button><span id="plyLabel">Начальная позиция</span><button class="icon-btn" id="next" title="Следующий ход">›</button><button class="icon-btn" id="last" title="В конец">⏭</button></div>
+<div class="perspective"><label for="perspective">Разбираем ходы</label><select id="perspective"><option value="w">Белых</option><option value="b">Чёрных</option></select><a id="originalLink" target="_blank" rel="noopener" hidden>Открыть партию ↗</a></div></section>
+<section class="panel analysis-panel"><div class="panel-title"><h3><span class="spark">✦</span> ИИ-анализ</h3><span class="pill study">NNUE</span></div><div class="analysis-body"><div id="engineState" class="engine-state"><img class="big-icon logo-mark" src="knight-mark.svg?v=2" alt=""><h3>Найди ключевые ошибки</h3><p>Движок оценит каждый ход, найдёт сильные альтернативы и покажет, где изменилась позиция.</p></div><button class="primary full" id="analyseBtn">✦ Анализировать партию</button><div id="progressWrap" hidden><div class="progress-head"><span id="progressLabel">Анализ...</span><button id="cancelAnalysis" class="text-btn">Отмена</button></div><div class="progress"><div id="progressBar"></div></div></div><div id="analysisSummary" hidden></div><div class="coach-card" id="coachCard"><div class="coach-title"><span class="coach-icon">✦</span><div><strong>Совет тренера</strong><small>На основе расчёта движка</small></div></div><p id="coachText">Сначала запусти анализ. После него выбери любой ход, чтобы увидеть оценку и объяснение.</p><div id="bestLine"></div></div></div><div class="moves-header"><h3>Ходы партии</h3><small id="moveCount">0 ходов</small></div><div class="move-list" id="moveList"></div></section>
+</div>
+<div class="panel chart-panel"><div class="panel-title"><div><h3>Динамика оценки</h3><p>Преимущество белых / чёрных по ходу партии</p></div><span class="pill" id="chartStatus">Нет анализа</span></div><div id="evalChart" class="eval-chart"><div class="chart-empty">Запусти анализ, чтобы увидеть переломные моменты.</div></div></div>
+</section>
+<section id="stats" class="view" hidden><div class="section-head"><div><h2>Твой прогресс</h2><p>Статистика последних загруженных завершённых партий.</p></div></div><div id="statsContent" class="stats-layout"></div></section>
+<section id="training" class="view" hidden><div class="section-head"><div><h2>План тренировок</h2><p>Упражнения по твоим реальным ошибкам в разобранных партиях.</p></div></div><div id="trainingContent"></div></section>
+<footer><span>KNIGHT LAB <span class="muted">· Независимый инструмент обучения</span></span><span>Только после завершения партии · <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js, GPLv3</a> · <a href="vendor/stockfish-LICENSE.txt" target="_blank">Лицензия</a></span></footer>
+</main>
+<dialog id="connectDialog"><form id="connectForm"><div class="dialog-top"><h2>Подключить аккаунт</h2><button type="button" class="icon-btn close" aria-label="Закрыть">×</button></div><p>Введи никнейм с Chess.com. Пароль не нужен — используются публичные архивы завершённых игр.</p><label for="username">Никнейм Chess.com</label><input id="username" autocomplete="username" placeholder="Например, my_chess_name" required pattern="[A-Za-z0-9_-]{1,50}"><div class="form-error" id="connectError" role="alert"></div><button class="primary full" type="submit" id="connectSubmit">Загрузить партии</button><button type="button" class="text-btn" id="disconnectBtn" hidden>Отключить аккаунт</button><label class="check-setting"><input type="checkbox" id="autoAnalyse" checked> Автоматически анализировать свежую партию</label><p class="small-note">Автообновление каждые 3 минуты, пока эта страница открыта. Сами архивы могут обновляться с задержкой. Если разбираешь более старую игру, тренер не будет её прерывать.</p></form></dialog>
+<dialog id="importDialog"><form id="importForm"><div class="dialog-top"><h2>Импортировать PGN</h2><button type="button" class="icon-btn close" aria-label="Закрыть">×</button></div><p>Вставь PGN одной завершённой партии или выбери файл. В PGN должен быть указан итог партии.</p><label for="pgnFile">Файл .pgn</label><input id="pgnFile" type="file" accept=".pgn,.txt,text/plain"><label for="pgnText">Текст PGN</label><textarea id="pgnText" rows="7" placeholder='[White "Player1"]&#10;[Black "Player2"]&#10;[Result "1-0"]&#10;&#10;1. e4 e5 ... 1-0'></textarea><div class="form-error" id="importError" role="alert"></div><button class="primary full" type="submit">Загрузить партию</button></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.mjs"></script>
+</body></html>

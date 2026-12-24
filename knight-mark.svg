@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Knight Lab: золотой шахматный конь">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe0a0"/>
+      <stop offset="1" stop-color="#dda94c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#172333"/>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="12.75" fill="none" stroke="#e9b960" stroke-width="2.5"/>
+  <path d="M18 46c0-9 4-15 12-21l-6 .5-7 6.5-7-4.5 5-9.5 8-5 1.5-6.5 7 5.5c13 1 21.5 10.8 21.5 23.8V46Z" fill="url(#gold)"/>
+  <path d="M35 17c8 3 12 10 13 20" stroke="#8c662e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <circle cx="24.5" cy="20.5" r="2.1" fill="#172333"/>
+  <path d="M13 49h40v5H13z" fill="#e9b960"/>
+  <path d="M17 57h32" stroke="#e9b960" stroke-width="2" stroke-linecap="round"/>
+</svg>
